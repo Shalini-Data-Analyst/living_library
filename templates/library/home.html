@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}The Living Library — Every book deserves another chapter{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span class="eyebrow-line"></span> YOUR COMMUNITY'S SHARED SHELF</div>
+    <h1>Every book<br>deserves <em>another</em><br>chapter.</h1>
+    <p class="hero-text">A little library built by the people who live next door. Find your next great read, lend a book that changed you, and make knowledge travel.</p>
+    <div class="hero-actions"><a class="btn btn-gold" href="{% url 'catalog' %}">Explore the collection <span>↗</span></a><a class="text-link" href="{% url 'book_create' %}">Share a book <span>→</span></a></div>
+    <div class="hero-proof"><div class="avatar-stack"><i>R</i><i>A</i><i>M</i><i>+</i></div><span><b>{{ stats.members|default:"12" }}+</b> readers building a generous community</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="art-glow"></div><div class="floating-note note-one">✦ &nbsp; Pass it forward</div>
+    <div class="book-illustration"><div class="book book-back"></div><div class="book book-mid"></div><div class="book book-front"><div class="book-stamp">THE<br>ART OF<br><b>LEARNING</b><span>VOL. 01</span></div></div><div class="book-pages"></div></div>
+    <div class="floating-note note-two"><span class="status-dot"></span> 1 book, many journeys</div><div class="art-caption">A good book is never really finished.<br><em>It simply finds its next reader.</em></div>
+  </div>
+</section>
+<section class="stats-strip"><div><strong>{{ stats.books }}</strong><span>Books on the shelf</span></div><div><strong>{{ stats.members }}</strong><span>Community members</span></div><div><strong>{{ stats.requests }}</strong><span>Connections made</span></div><div class="stats-motto">READ MORE.<br>WASTE LESS.</div></section>
+<section class="section collection-section">
+  <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE COMMUNITY COLLECTION</div><h2>Find your next <em>aha!</em></h2><p>Handpicked knowledge, shared generously.</p></div><a class="text-link" href="{% url 'catalog' %}">View all books <span>↗</span></a></div>
+  <div class="book-grid">
+    {% for book in featured %}
+    <article class="book-card reveal">
+      <a class="cover-wrap" href="{% url 'book_detail' book.pk %}">
+        {% if book.cover_url %}<img src="{{ book.cover_url }}" alt="Cover of {{ book.title }}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">{% endif %}
+        <div class="cover-placeholder palette-{{ forloop.counter|divisibleby:5|yesno:'5,1' }}"><span class="cover-label">{{ book.subject }}</span><strong>{{ book.title }}</strong><small>{{ book.author }}</small><i>THE LIVING LIBRARY</i></div>
+        <span class="status-pill {{ book.status }}">{{ book.get_status_display }}</span>
+      </a>
+      <div class="book-info"><span class="book-subject">{{ book.subject }} · Ed. {{ book.edition }}</span><h3><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h3><p>{{ book.author }}</p><div class="book-card-bottom"><span>By {{ book.owner.first_name|default:book.owner.username }}</span><a href="{% url 'book_detail' book.pk %}" aria-label="View book">↗</a></div></div>
+    </article>
+    {% empty %}
+    <div class="empty-state"><span>✦</span><h3>The shelves are waiting.</h3><p>Be the first to share a book with your community.</p><a class="btn btn-dark" href="{% url 'book_create' %}">List a book</a></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="manifesto"><div class="manifesto-mark">“</div><p>Books are the quietest and most constant friends; they are the most accessible and wisest counselors.</p><span>— CHARLES W. ELIOT</span><div class="manifesto-decoration">✦</div></section>
+<section class="how-section"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE IN MOTION</div><h2>Good things happen<br>when we <em>share.</em></h2></div><p>Three small steps. A whole new world of learning.</p></div><div class="steps"><article><span>01</span><div class="step-icon">⌕</div><h3>Discover</h3><p>Browse textbooks, study guides, and hidden gems already in your community.</p></article><article><span>02</span><div class="step-icon">⇄</div><h3>Connect</h3><p>Request a loan or swap. Make a simple plan with a fellow resident.</p></article><article><span>03</span><div class="step-icon">✦</div><h3>Pass it on</h3><p>Return it with a little gratitude. Keep the cycle of learning alive.</p></article></div></section>
+<section class="closing-cta"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR SHELF HAS A STORY</div><h2>Ready to turn a page?</h2><p>Join your neighbours in building a library that belongs to everyone.</p></div><a class="btn btn-gold" href="{% url 'signup' %}">Become a member <span>↗</span></a></section>
+{% endblock %}
